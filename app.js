@@ -22,13 +22,15 @@ function renderWorks(){
  </button>`).join("");
  empty.hidden=filtered.length>0;
 grid.querySelectorAll(".book-card").forEach(card=>card.addEventListener("click",()=>{
- const id=Number(card.dataset.id);
+const id = Number(card.dataset.id);
 
- if(id===1){
-   window.location.href="obras/conselhos-a-minha-filha/";
- } else {
-   openWork(id);
- }));
+if (id === 1) {
+  window.location.href = "/obras/conselhos-a-minha-filha/";
+} else {
+  openWork(id);
+}
+});
+});
 }
 
 function openWork(id){
