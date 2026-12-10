@@ -96,6 +96,11 @@ if (id === 4) {
     "/obras/a-paixao-segundo-g-h/";
   return;
 }
+    if (id === 6) {
+  window.location.href =
+    "/obras/geografia/";
+  return;
+}
   const work = works.find(w => w.id === id);
   const dialog = document.querySelector("#workDialog");
 
