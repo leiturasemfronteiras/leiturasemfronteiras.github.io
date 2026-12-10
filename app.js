@@ -81,6 +81,11 @@ function iniciarBiblioteca() {
       "/obras/nebulosas/";
     return;
   }
+    if (id === 3) {
+    window.location.href =
+      "/obras/memorias-de-martha/";
+    return;
+  }
 
   const work = works.find(w => w.id === id);
   const dialog = document.querySelector("#workDialog");
