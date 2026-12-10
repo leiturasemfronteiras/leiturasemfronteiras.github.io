@@ -76,9 +76,15 @@ function iniciarBiblioteca() {
         "/obras/conselhos-a-minha-filha/";
       return;
     }
+    if (id === 2) {
+    window.location.href =
+      "/obras/nebulosas/";
+    return;
+  }
 
-    const work = works.find(w => w.id === id);
-    const dialog = document.querySelector("#workDialog");
+  const work = works.find(w => w.id === id);
+  const dialog = document.querySelector("#workDialog");
+
 
     if (!work || !dialog) {
       console.error("Obra ou janela não encontrada:", id);
