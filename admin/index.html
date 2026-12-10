@@ -316,11 +316,18 @@
         .eq('user_id', user.id)
         .maybeSingle();
 
+    
       if (error || !profile) {
-        await window.supabaseClient.auth.signOut();
-        showMessage('Sua conta não possui autorização administrativa.');
-        return false;
-      }
+  await window.supabaseClient.auth.signOut();
+
+  if (error) {
+    showMessage('Erro ao verificar perfil: ' + error.message);
+  } else {
+    showMessage('Perfil não encontrado na tabela editor_profiles.');
+  }
+
+  return false;
+}
 
       loginCard.style.display = 'none';
       adminPanel.style.display = 'block';
