@@ -30,6 +30,7 @@ grid.querySelectorAll(".book-card").forEach(card=>card.addEventListener("click",
    openWork(id);
  }
 }));
+}
 function openWork(id){
  const w=works.find(item=>item.id===id); if(!w)return;
  document.querySelector("#dialogTitle").textContent=w.title;
