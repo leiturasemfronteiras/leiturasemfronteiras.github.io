@@ -106,6 +106,11 @@ if (id === 4) {
     "/obras/balada-de-amor-ao-vento/";
   return;
 }
+    if (id === 8) {
+  window.location.href =
+    "/obras/cancao-para-ninar-menino-grande/";
+  return;
+}
   const work = works.find(w => w.id === id);
   const dialog = document.querySelector("#workDialog");
 
