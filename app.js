@@ -86,7 +86,11 @@ function iniciarBiblioteca() {
       "/obras/memorias-de-martha/";
     return;
   }
-
+if (id === 4) {
+  window.location.href =
+    "/obras/joao-miguel/";
+  return;
+}
   const work = works.find(w => w.id === id);
   const dialog = document.querySelector("#workDialog");
 
