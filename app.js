@@ -91,6 +91,11 @@ if (id === 4) {
     "/obras/joao-miguel/";
   return;
 }
+    if (id === 5) {
+  window.location.href =
+    "/obras/a-paixao-segundo-g-h/";
+  return;
+}
   const work = works.find(w => w.id === id);
   const dialog = document.querySelector("#workDialog");
 
