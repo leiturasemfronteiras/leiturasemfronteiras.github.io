@@ -101,6 +101,11 @@ if (id === 4) {
     "/obras/geografia/";
   return;
 }
+    if (id === 7) {
+  window.location.href =
+    "/obras/balada-de-amor-ao-vento/";
+  return;
+}
   const work = works.find(w => w.id === id);
   const dialog = document.querySelector("#workDialog");
 
