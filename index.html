@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#c85a22">
+  <meta name="description" content="Leituras sem Fronteiras — plataforma gratuita de apoio à preparação para a FUVEST 2028.">
+  <title>Leituras sem Fronteiras | FUVEST 2028</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="announcement"><span class="announcement-dot"></span> Plataforma educacional gratuita · FUVEST 2028</div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Leituras sem Fronteiras — início">
+      <span class="brand-mark">LSF</span>
+      <span class="brand-name">leituras <b>sem fronteiras</b><small>Laboratório de Análise Internacional · Núcleo de Educação</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="#biblioteca">Biblioteca</a>
+      <a href="#recursos">Videoaulas</a>
+      <a href="#questoes">Questões</a>
+      <a href="#sobre">O projeto</a>
+      <a class="nav-cta" href="#biblioteca">Explorar obras <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <div class="eyebrow"><span></span> LITERATURA · EDUCAÇÃO · ACESSO</div>
+        <h1>Uma leitura pode<br>abrir <em>mundos.</em></h1>
+        <p class="hero-lead">Um espaço gratuito para ler, estudar e construir novas interpretações das obras obrigatórias da FUVEST.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#biblioteca">Conheça as obras <span>→</span></a>
+          <a class="text-link light-link" href="#sobre">Conheça o projeto</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> Leituras que atravessam fronteiras, tempos e experiências.</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="sun"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="book book-back"></div><div class="book book-front"><div class="book-rule"></div><div class="book-title">LER É<br>ATRAVESSAR</div><div class="book-sub">LEITURAS SEM FRONTEIRAS · 2028</div></div>
+        <div class="art-stamp">FUVEST<br><b>2028</b></div>
+        <div class="art-caption">NOVE OBRAS<br>NOVOS OLHARES</div>
+      </div>
+    </section>
+
+    <section class="intro-strip">
+      <div><span class="strip-number">09</span><span><b>obras obrigatórias</b><small>Lista FUVEST 2028</small></span></div>
+      <div><span class="strip-number">01</span><span><b>espaço de aprendizagem</b><small>Aberto e gratuito</small></span></div>
+      <div><span class="strip-number">∞</span><span><b>possibilidades de leitura</b><small>Conhecimento compartilhado</small></span></div>
+    </section>
+
+    <section class="section library-section" id="biblioteca">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow">EXPLORE A LISTA</div><h2>Biblioteca <em>FUVEST 2028</em></h2></div>
+        <p>Nove obras, diferentes épocas e perspectivas. Encontre sua próxima leitura.</p>
+      </div>
+      <div class="library-tools">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar por obra ou autora..." aria-label="Buscar obras"></label>
+        <div class="filter-group" role="group" aria-label="Filtrar obras">
+          <button class="filter active" data-filter="todas">Todas <span>9</span></button>
+          <button class="filter" data-filter="seculo-xix">Século XIX</button>
+          <button class="filter" data-filter="seculo-xx">Século XX</button>
+          <button class="filter" data-filter="seculo-xxi">Século XXI</button>
+        </div>
+      </div>
+      <div class="book-grid" id="bookGrid" aria-live="polite"></div>
+      <p class="empty-state" id="emptyState" hidden>Nenhuma obra encontrada. Tente outro termo.</p>
+      <div class="list-source">Lista de leitura obrigatória: <a href="https://www.fuvest.br/fuvest-renova-sua-lista-de-leituras-obrigatorias-para-o-vestibular-2026-2029/" target="_blank" rel="noopener">FUVEST — renovação da lista 2026–2029 ↗</a></div>
+    </section>
+
+    <section class="feature-band" id="recursos">
+      <div class="feature-copy">
+        <div class="eyebrow light-eyebrow">ESTUDE NO SEU RITMO</div>
+        <h2>Mais do que ler.<br><em>Compreender.</em></h2>
+        <p>A plataforma está sendo construída para reunir materiais de apoio, videoaulas selecionadas e atividades de revisão em um só lugar.</p>
+        <a class="button button-outline" href="#questoes">Conhecer os recursos <span>→</span></a>
+      </div>
+      <div class="feature-list">
+        <article><span class="feature-icon">01</span><div><h3>Materiais de estudo</h3><p>Contexto, análise, personagens, linguagem e temas centrais de cada obra.</p></div><span class="coming">EM CONSTRUÇÃO</span></article>
+        <article><span class="feature-icon">02</span><div><h3>Videoaulas</h3><p>Uma curadoria de conteúdos audiovisuais para aprofundar a leitura.</p></div><span class="coming">EM CONSTRUÇÃO</span></article>
+        <article><span class="feature-icon">03</span><div><h3>Prática e revisão</h3><p>Questões objetivas e discursivas para exercitar a interpretação.</p></div><span class="coming">EM CONSTRUÇÃO</span></article>
+      </div>
+    </section>
+
+    <section class="section practice-section" id="questoes">
+      <div class="section-heading">
+        <div><div class="eyebrow dark-eyebrow">APRENDER FAZENDO</div><h2>Teste seus <em>conhecimentos.</em></h2></div>
+        <p>Um primeiro exercício demonstrativo. Em breve, questões organizadas por obra e simulados personalizados.</p>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-meta"><span>QUESTÃO DEMONSTRATIVA</span><span>FUVEST 2028 · LISTA LITERÁRIA</span></div>
+        <h3>Qual das alternativas apresenta uma obra que passou a integrar a lista da FUVEST 2028 em relação à lista de 2027?</h3>
+        <div class="options" id="quizOptions">
+          <button class="option" data-answer="a"><span>A</span> Opúsculo Humanitário</button>
+          <button class="option" data-answer="b"><span>B</span> Caminho de pedras</button>
+          <button class="option" data-answer="c"><span>C</span> Conselhos à minha filha</button>
+          <button class="option" data-answer="d"><span>D</span> O Cristo Cigano</button>
+        </div>
+        <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+        <div class="quiz-footer"><span>Exercício de familiarização com a lista — não é questão oficial da FUVEST.</span><button id="resetQuiz" class="reset-button">Refazer ↻</button></div>
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre">
+      <div class="about-symbol">✳</div>
+      <div class="about-copy"><div class="eyebrow light-eyebrow">QUEM SOMOS</div><h2>Conhecimento não deve<br>ter <em>fronteiras.</em></h2><p>O Leituras sem Fronteiras é uma iniciativa do Núcleo de Educação do Laboratório de Análise Internacional. Nosso objetivo é ampliar o acesso a materiais de estudo e incentivar uma relação crítica, plural e aprofundada com a literatura.</p><p class="about-signature">Laboratório de Análise Internacional<br><b>Núcleo de Educação</b></p></div>
+      <div class="about-side"><span>LER</span><span>INTERPRETAR</span><span>COMPARTILHAR</span><div class="side-line"></div><small>UMA PLATAFORMA EM CONSTRUÇÃO COLETIVA</small></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">LSF</span><span class="brand-name">leituras <b>sem fronteiras</b><small>Laboratório de Análise Internacional</small></span></a>
+    <span>Projeto educacional · Núcleo de Educação</span>
+    <a href="#top">Voltar ao início ↑</a>
+  </footer>
+
+  <dialog class="work-dialog" id="workDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Fechar">×</button>
+    <div class="dialog-kicker">BIBLIOTECA · FUVEST 2028</div>
+    <div class="dialog-year" id="dialogYear"></div>
+    <h2 id="dialogTitle"></h2>
+    <p class="dialog-author" id="dialogAuthor"></p>
+    <div class="dialog-divider"></div>
+    <p class="dialog-intro">Esta página será o espaço de estudo desta obra. A equipe do Leituras sem Fronteiras poderá incluir materiais revisados e referências de apoio.</p>
+    <div class="dialog-sections">
+      <div><b>01</b><span>Apresentação e contexto</span><small>Conteúdo em preparação</small></div>
+      <div><b>02</b><span>Análise literária</span><small>Conteúdo em preparação</small></div>
+      <div><b>03</b><span>Videoaulas e materiais</span><small>Curadoria em preparação</small></div>
+      <div><b>04</b><span>Questões e revisão</span><small>Atividades em preparação</small></div>
+    </div>
+    <button class="button button-orange dialog-action" id="dialogOk">Entendi</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
