@@ -21,8 +21,15 @@ function renderWorks(){
   <span class="card-bottom"><span class="card-year">${w.year}</span><span class="card-open">Conhecer obra ↗</span></span>
  </button>`).join("");
  empty.hidden=filtered.length>0;
- grid.querySelectorAll(".book-card").forEach(card=>card.addEventListener("click",()=>openWork(Number(card.dataset.id))));
-}
+grid.querySelectorAll(".book-card").forEach(card=>card.addEventListener("click",()=>{
+ const id=Number(card.dataset.id);
+
+ if(id===1){
+   window.location.href="obras/conselhos-a-minha-filha/";
+ } else {
+   openWork(id);
+ }
+}));
 function openWork(id){
  const w=works.find(item=>item.id===id); if(!w)return;
  document.querySelector("#dialogTitle").textContent=w.title;
