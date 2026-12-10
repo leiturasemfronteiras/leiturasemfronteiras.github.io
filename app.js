@@ -1,3 +1,4 @@
+console.log("Leituras sem Fronteiras: JavaScript carregado!");
 const works = [
  {id:1,title:"Conselhos à minha filha",author:"Nísia Floresta",year:1842,period:"Século XIX",filter:"seculo-xix"},
  {id:2,title:"Nebulosas",author:"Narcisa Amália",year:1872,period:"Século XIX",filter:"seculo-xix"},
