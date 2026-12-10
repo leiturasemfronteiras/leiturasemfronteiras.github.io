@@ -87,9 +87,9 @@
 
 .work-eyebrow,
 .content-kicker {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: .17em;
+  letter-spacing: .13em;
 }
 
 .work-eyebrow {
@@ -218,9 +218,9 @@
 }
 
 .work-toc a {
-  padding: 10px 13px;
+  padding: 11px 13px;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 13px;
   transition: .2s;
 }
 
@@ -280,8 +280,8 @@
 .content-section > p:not(.content-kicker) {
   max-width: 690px;
   color: #6f655b;
-  font-size: 12px;
-  line-height: 2;
+  font-size: 16px;
+  line-height: 1.9;
 }
 
 .material-placeholder {
@@ -315,9 +315,9 @@
 }
 
 .material-placeholder small {
-  margin-top: 4px;
+  margin-top: 7px 0 0;
   color: var(--muted);
-  font-size: 9px;
+  font-size: 14px;
 }
 
 .questions-placeholder {
