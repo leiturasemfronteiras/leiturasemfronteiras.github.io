@@ -111,6 +111,11 @@ if (id === 4) {
     "/obras/cancao-para-ninar-menino-grande/";
   return;
 }
+     if (id === 9) {
+  window.location.href =
+    "/obras/a-visao-das-plantas/";
+  return;
+}
   const work = works.find(w => w.id === id);
   const dialog = document.querySelector("#workDialog");
 
