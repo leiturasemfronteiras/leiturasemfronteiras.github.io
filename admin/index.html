@@ -484,6 +484,44 @@
             Carregando biblioteca...
           </div>
         </div>
+        
+<div class="login-card" id="edit-card" style="display:none; max-width:100%; margin-top:25px;">
+  <div class="eyebrow">Gerenciamento de conteúdo</div>
+  <h2>Editar obra</h2>
+  <p class="intro">Altere as informações e salve para atualizar o banco de dados.</p>
+
+  <form id="edit-form">
+    <label for="edit-title">Título</label>
+    <input id="edit-title" type="text" required>
+
+    <label for="edit-author">Autoria</label>
+    <input id="edit-author" type="text" required>
+
+    <label for="edit-year">Ano de publicação</label>
+    <input id="edit-year" type="number" min="1" max="2100" required>
+
+    <label for="edit-description">Descrição breve</label>
+    <textarea id="edit-description" rows="4"
+      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; font:inherit; resize:vertical;"></textarea>
+
+    <label for="edit-cover">Endereço da capa (URL)</label>
+    <input id="edit-cover" type="url" placeholder="https://...">
+
+    <label for="edit-status">Status de publicação</label>
+    <select id="edit-status"
+      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; background:white; font:inherit;">
+      <option value="draft">Rascunho</option>
+      <option value="published">Publicado</option>
+    </select>
+
+    <button type="submit" id="save-edit-button">Salvar alterações</button>
+    <button type="button" class="secondary-button" id="cancel-edit-button">
+      Cancelar
+    </button>
+  </form>
+
+  <div id="edit-message" role="status" aria-live="polite"></div>
+</div>
 
         <div id="works-message" role="status" aria-live="polite"></div>
 
