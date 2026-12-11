@@ -523,6 +523,55 @@
   <div id="edit-message" role="status" aria-live="polite"></div>
 </div>
 
+<div class="login-card" id="section-card" style="display:none; max-width:100%; margin-top:25px;">
+  <div class="eyebrow">Gerenciamento de conteúdo</div>
+  <h2>Conteúdo das obras</h2>
+
+  <p class="intro">
+    Escolha uma obra e edite suas seções de estudo.
+  </p>
+
+  <form id="section-form">
+
+    <label for="section-work">Obra</label>
+    <select id="section-work" required
+      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; background:white; font:inherit;">
+    </select>
+
+    <label for="section-type">Seção</label>
+    <select id="section-type" required
+      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; background:white; font:inherit;">
+      <option value="sobre">Apresentação da obra</option>
+      <option value="contexto">Contexto histórico</option>
+      <option value="autora">Sobre a autora</option>
+      <option value="analise">Análise literária</option>
+      <option value="temas">Temas centrais</option>
+    </select>
+
+    <label for="section-title">Título da seção</label>
+    <input id="section-title" type="text" required>
+
+    <label for="section-body">Conteúdo</label>
+    <textarea id="section-body" rows="12"
+      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; font:inherit; resize:vertical;"
+      placeholder="Escreva o conteúdo da seção..."></textarea>
+
+    <label for="section-status">Status</label>
+    <select id="section-status"
+      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; background:white; font:inherit;">
+      <option value="draft">Rascunho</option>
+      <option value="published">Publicado</option>
+    </select>
+
+    <button type="submit" id="save-section-button">
+      Salvar conteúdo
+    </button>
+
+  </form>
+
+  <div id="section-message" role="status" aria-live="polite"></div>
+</div>
+
         <div id="works-message" role="status" aria-live="polite"></div>
 
         <div class="admin-actions">
@@ -611,7 +660,7 @@
         worksCount.textContent = '0 obras';
         return;
       }
-
+preencherSeletorObras(works);
       worksCount.textContent =
         works.length + (works.length === 1 ? ' obra cadastrada' : ' obras cadastradas');
 
@@ -774,6 +823,162 @@ document.getElementById('edit-form').addEventListener('submit', async (event) =>
 document.getElementById('cancel-edit-button').addEventListener('click', () => {
   currentEditingId = null;
   document.getElementById('edit-card').style.display = 'none';
+});
+
+    
+const sectionWork = document.getElementById('section-work');
+const sectionType = document.getElementById('section-type');
+const sectionTitle = document.getElementById('section-title');
+const sectionBody = document.getElementById('section-body');
+const sectionStatus = document.getElementById('section-status');
+const sectionMessage = document.getElementById('section-message');
+const sectionForm = document.getElementById('section-form');
+
+const sectionDefinitions = {
+  sobre: { title: 'Sobre a obra', order: 1 },
+  contexto: { title: 'Contexto histórico', order: 2 },
+  autora: { title: 'Sobre a autora', order: 3 },
+  analise: { title: 'Análise literária', order: 4 },
+  temas: { title: 'Temas centrais', order: 5 }
+};
+
+function preencherSeletorObras(works) {
+  const selecaoAtual = sectionWork.value;
+
+  sectionWork.innerHTML = works.map(work => `
+    <option value="${escapeHTML(work.id)}">
+      ${escapeHTML(work.title)}
+    </option>
+  `).join('');
+
+  if (works.some(work => String(work.id) === selecaoAtual)) {
+    sectionWork.value = selecaoAtual;
+  }
+
+  document.getElementById('section-card').style.display = 'block';
+
+  carregarSecao();
+}
+
+async function carregarSecao() {
+  const workId = sectionWork.value;
+  const type = sectionType.value;
+
+  if (!workId || !type) return;
+
+  sectionMessage.textContent = 'Carregando seção...';
+  sectionMessage.className = '';
+
+  const { data, error } = await window.supabaseClient
+    .from('work_sections')
+    .select('id, title, body, status')
+    .eq('work_id', workId)
+    .eq('section_type', type)
+    .maybeSingle();
+
+  if (error) {
+    sectionMessage.textContent =
+      'Erro ao carregar seção: ' + error.message;
+    sectionMessage.className = 'error';
+    return;
+  }
+
+  const definition = sectionDefinitions[type];
+
+  sectionTitle.value = data
+    ? data.title
+    : definition.title;
+
+  sectionBody.value = data ? data.body || '' : '';
+  sectionStatus.value = data ? data.status || 'draft' : 'draft';
+
+  sectionMessage.textContent = data
+    ? 'Seção carregada. Você pode editar o conteúdo.'
+    : 'Esta seção ainda não foi cadastrada. Você pode criar seu conteúdo.';
+
+  sectionMessage.className = '';
+}
+
+sectionWork.addEventListener('change', carregarSecao);
+sectionType.addEventListener('change', carregarSecao);
+
+sectionForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const button = document.getElementById('save-section-button');
+
+  const workId = sectionWork.value;
+  const type = sectionType.value;
+
+  if (!workId) {
+    sectionMessage.textContent = 'Selecione uma obra.';
+    sectionMessage.className = 'error';
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = 'Salvando...';
+
+  const { data: existing, error: searchError } = await window.supabaseClient
+    .from('work_sections')
+    .select('id')
+    .eq('work_id', workId)
+    .eq('section_type', type)
+    .maybeSingle();
+
+  if (searchError) {
+    sectionMessage.textContent =
+      'Erro ao verificar seção: ' + searchError.message;
+    sectionMessage.className = 'error';
+    button.disabled = false;
+    button.textContent = 'Salvar conteúdo';
+    return;
+  }
+
+  const definition = sectionDefinitions[type];
+
+  const content = {
+    title: sectionTitle.value.trim(),
+    body: sectionBody.value,
+    status: sectionStatus.value,
+    display_order: definition.order,
+    updated_at: new Date().toISOString()
+  };
+
+  let result;
+
+  if (existing) {
+    result = await window.supabaseClient
+      .from('work_sections')
+      .update(content)
+      .eq('id', existing.id)
+      .select('id')
+      .maybeSingle();
+  } else {
+    result = await window.supabaseClient
+      .from('work_sections')
+      .insert({
+        ...content,
+        work_id: workId,
+        section_type: type
+      })
+      .select('id')
+      .maybeSingle();
+  }
+
+  button.disabled = false;
+  button.textContent = 'Salvar conteúdo';
+
+  if (result.error || !result.data) {
+    sectionMessage.textContent = result.error
+      ? 'Não foi possível salvar: ' + result.error.message
+      : 'Não foi possível confirmar o salvamento. Verifique as permissões.';
+    sectionMessage.className = 'error';
+    return;
+  }
+
+  sectionMessage.textContent = 'Conteúdo salvo com sucesso!';
+  sectionMessage.className = 'success';
 });
 
     async function verifyAdmin(user) {
