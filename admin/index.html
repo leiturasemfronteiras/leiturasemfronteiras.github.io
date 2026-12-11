@@ -654,6 +654,112 @@
       })[character]);
     }
 
+    
+let currentEditingId = null;
+
+async function openEditForm(id) {
+  const editCard = document.getElementById('edit-card');
+  const editMessage = document.getElementById('edit-message');
+
+  editMessage.textContent = 'Carregando informações...';
+  editMessage.className = '';
+  editCard.style.display = 'block';
+
+  const { data: work, error } = await window.supabaseClient
+    .from('works')
+    .select('id, title, author, publication_year, short_description, cover_url, status')
+    .eq('id', id)
+    .maybeSingle();
+
+  if (error || !work) {
+    editMessage.textContent = error
+      ? 'Erro ao carregar obra: ' + error.message
+      : 'Obra não encontrada.';
+    editMessage.className = 'error';
+    return;
+  }
+
+  currentEditingId = work.id;
+
+  document.getElementById('edit-title').value = work.title || '';
+  document.getElementById('edit-author').value = work.author || '';
+  document.getElementById('edit-year').value = work.publication_year || '';
+  document.getElementById('edit-description').value =
+    work.short_description || '';
+  document.getElementById('edit-cover').value = work.cover_url || '';
+  document.getElementById('edit-status').value = work.status || 'draft';
+
+  editMessage.textContent = '';
+  editCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+worksList.addEventListener('click', (event) => {
+  const button = event.target.closest('.edit-work-button');
+
+  if (button) {
+    openEditForm(button.dataset.editId);
+  }
+});
+
+document.getElementById('edit-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (!currentEditingId) return;
+
+  const saveButton = document.getElementById('save-edit-button');
+  const editMessage = document.getElementById('edit-message');
+
+  saveButton.disabled = true;
+  saveButton.textContent = 'Salvando...';
+  editMessage.textContent = '';
+
+  const updatedWork = {
+    title: document.getElementById('edit-title').value.trim(),
+    author: document.getElementById('edit-author').value.trim(),
+    publication_year: Number(document.getElementById('edit-year').value),
+    short_description:
+      document.getElementById('edit-description').value.trim() || null,
+    cover_url:
+      document.getElementById('edit-cover').value.trim() || null,
+    status: document.getElementById('edit-status').value,
+    updated_at: new Date().toISOString()
+  };
+
+  const { data, error } = await window.supabaseClient
+    .from('works')
+    .update(updatedWork)
+    .eq('id', currentEditingId)
+    .select('id')
+    .maybeSingle();
+
+  saveButton.disabled = false;
+  saveButton.textContent = 'Salvar alterações';
+
+  if (error || !data) {
+    editMessage.textContent = error
+      ? 'Não foi possível salvar: ' + error.message
+      : 'Nenhuma alteração foi autorizada. Verifique a política RLS.';
+    editMessage.className = 'error';
+    return;
+  }
+
+  editMessage.textContent = 'Obra atualizada com sucesso!';
+  editMessage.className = 'success';
+
+  currentEditingId = null;
+
+  await loadWorks();
+
+  setTimeout(() => {
+    document.getElementById('edit-card').style.display = 'none';
+  }, 1200);
+});
+
+document.getElementById('cancel-edit-button').addEventListener('click', () => {
+  currentEditingId = null;
+  document.getElementById('edit-card').style.display = 'none';
+});
+
     async function verifyAdmin(user) {
       const { data: profile, error } = await window.supabaseClient
         .from('editor_profiles')
