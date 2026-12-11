@@ -635,10 +635,26 @@
                 ${published ? 'Publicado' : 'Rascunho'}
               </span>
             </div>
+            
+            <div>
+  <div class="work-year">
+    Ordem: ${work.display_order ?? '—'}
+  </div>
 
-            <div class="work-year">
-              Ordem: ${work.display_order ?? '—'}
-            </div>
+  <button
+    type="button"
+    class="edit-work-button"
+    data-edit-id="${escapeHTML(work.id)}"
+    style="margin-top:8px; padding:8px 12px;"
+  >
+    Editar
+  </button>
+</div>
+
+
+
+
+            
           </article>
         `;
       }).join('');
