@@ -108,7 +108,7 @@
       font-weight: 600;
     }
 
-    input {
+    input, textarea, select {
       width: 100%;
       padding: 13px;
       border: 1px solid var(--border);
@@ -120,7 +120,7 @@
       outline: none;
     }
 
-    input:focus {
+    input:focus, textarea:focus, select:focus {
       border-color: var(--orange);
       box-shadow: 0 0 0 3px rgba(200, 90, 34, .1);
     }
@@ -152,7 +152,7 @@
       margin-top: 25px;
     }
 
-    #message {
+    #message, #edit-message, #section-message {
       min-height: 24px;
       margin-top: 17px;
       font-size: 13px;
@@ -166,7 +166,7 @@
     .success {
       color: var(--green);
     }
-    
+
     .editor-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -204,6 +204,24 @@
       font-size: 14px;
       line-height: 1.8;
       overflow-wrap: anywhere;
+    }
+
+    .section-preview h2 {
+      margin: 20px 0 10px;
+      font-size: 23px;
+    }
+
+    .section-preview h3 {
+      margin: 17px 0 8px;
+      font-size: 18px;
+    }
+
+    .section-preview p {
+      margin: 0 0 14px;
+    }
+
+    .section-preview ul {
+      padding-left: 23px;
     }
 
     .back-link {
@@ -393,11 +411,7 @@
         padding: 17px;
       }
 
-      .work-author {
-        grid-column: 1;
-      }
-
-      .work-year {
+      .work-author, .work-year {
         grid-column: 1;
       }
 
@@ -447,7 +461,6 @@
     <!-- LOGIN -->
     <section class="login-card" id="login-card">
       <div class="eyebrow">Acesso restrito</div>
-
       <h1>Bem-vinda!</h1>
 
       <p class="intro">
@@ -523,129 +536,133 @@
             Carregando biblioteca...
           </div>
         </div>
-        
-<div class="login-card" id="edit-card" style="display:none; max-width:100%; margin-top:25px;">
-  <div class="eyebrow">Gerenciamento de conteúdo</div>
-  <h2>Editar obra</h2>
-  <p class="intro">Altere as informações e salve para atualizar o banco de dados.</p>
 
-  <form id="edit-form">
-    <label for="edit-title">Título</label>
-    <input id="edit-title" type="text" required>
+        <!-- EDIÇÃO DE OBRA -->
+        <div class="login-card" id="edit-card"
+          style="display:none; max-width:100%; margin-top:25px;">
 
-    <label for="edit-author">Autoria</label>
-    <input id="edit-author" type="text" required>
+          <div class="eyebrow">Gerenciamento de conteúdo</div>
+          <h2>Editar obra</h2>
+          <p class="intro">
+            Altere as informações e salve para atualizar o banco de dados.
+          </p>
 
-    <label for="edit-year">Ano de publicação</label>
-    <input id="edit-year" type="number" min="1" max="2100" required>
+          <form id="edit-form">
+            <label for="edit-title">Título</label>
+            <input id="edit-title" type="text" required>
 
-    <label for="edit-description">Descrição breve</label>
-    <textarea id="edit-description" rows="4"
-      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; font:inherit; resize:vertical;"></textarea>
+            <label for="edit-author">Autoria</label>
+            <input id="edit-author" type="text" required>
 
-    <label for="edit-cover">Endereço da capa (URL)</label>
-    <input id="edit-cover" type="url" placeholder="https://...">
+            <label for="edit-year">Ano de publicação</label>
+            <input id="edit-year" type="number" min="1" max="2100" required>
 
-    <label for="edit-status">Status de publicação</label>
-    <select id="edit-status"
-      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; background:white; font:inherit;">
-      <option value="draft">Rascunho</option>
-      <option value="published">Publicado</option>
-    </select>
+            <label for="edit-description">Descrição breve</label>
+            <textarea id="edit-description" rows="4"
+              style="resize:vertical;"></textarea>
 
-    <button type="submit" id="save-edit-button">Salvar alterações</button>
-    <button type="button" class="secondary-button" id="cancel-edit-button">
-      Cancelar
-    </button>
-  </form>
+            <label for="edit-cover">Endereço da capa (URL)</label>
+            <input id="edit-cover" type="url" placeholder="https://...">
 
-  <div id="edit-message" role="status" aria-live="polite"></div>
-</div>
+            <label for="edit-status">Status de publicação</label>
+            <select id="edit-status">
+              <option value="draft">Rascunho</option>
+              <option value="published">Publicado</option>
+            </select>
 
-<div class="login-card" id="section-card" style="display:none; max-width:100%; margin-top:25px;">
-  <div class="eyebrow">Gerenciamento de conteúdo</div>
-  <h2>Conteúdo das obras</h2>
+            <button type="submit" id="save-edit-button">
+              Salvar alterações
+            </button>
 
-  <p class="intro">
-    Escolha uma obra e edite suas seções de estudo.
-  </p>
+            <button type="button" class="secondary-button" id="cancel-edit-button">
+              Cancelar
+            </button>
+          </form>
 
-  <form id="section-form">
+          <div id="edit-message" role="status" aria-live="polite"></div>
+        </div>
 
-    <label for="section-work">Obra</label>
-    <select id="section-work" required
-      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; background:white; font:inherit;">
-    </select>
+        <!-- EDITOR DE SEÇÕES -->
+        <div class="login-card" id="section-card"
+          style="display:none; max-width:100%; margin-top:25px;">
 
-    <label for="section-type">Seção</label>
-    <select id="section-type" required
-      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; background:white; font:inherit;">
-      <option value="sobre">Apresentação da obra</option>
-      <option value="contexto">Contexto histórico</option>
-      <option value="autora">Sobre a autora</option>
-      <option value="analise">Análise literária</option>
-      <option value="temas">Temas centrais</option>
-    </select>
+          <div class="eyebrow">Gerenciamento de conteúdo</div>
+          <h2>Conteúdo das obras</h2>
 
-    <label for="section-title">Título da seção</label>
-    <input id="section-title" type="text" required>
+          <p class="intro">
+            Escolha uma obra e edite suas seções de estudo.
+          </p>
 
-  
+          <form id="section-form">
 
-<label for="section-body">Conteúdo</label>
+            <label for="section-work">Obra</label>
+            <select id="section-work" required></select>
 
-<div class="editor-toolbar">
-  <button type="button" class="format-button" data-format="bold" title="Negrito">
-    <strong>B</strong>
-  </button>
+            <label for="section-type">Seção</label>
+            <select id="section-type" required>
+              <option value="sobre">Apresentação da obra</option>
+              <option value="contexto">Contexto histórico</option>
+              <option value="autora">Sobre a autora</option>
+              <option value="analise">Análise literária</option>
+              <option value="temas">Temas centrais</option>
+            </select>
 
-  <button type="button" class="format-button" data-format="italic" title="Itálico">
-    <em>I</em>
-  </button>
+            <label for="section-title">Título da seção</label>
+            <input id="section-title" type="text" required>
 
-  <button type="button" class="format-button" data-format="heading" title="Subtítulo">
-    H2
-  </button>
+            <label for="section-body">Conteúdo</label>
 
-  <button type="button" class="format-button" data-format="subheading" title="Título menor">
-    H3
-  </button>
+            <div class="editor-toolbar">
+              <button type="button" class="format-button"
+                data-format="bold" title="Negrito">
+                <strong>B</strong>
+              </button>
 
-  <button type="button" class="format-button" data-format="list" title="Lista">
-    ☷ Lista
-  </button>
-</div>
+              <button type="button" class="format-button"
+                data-format="italic" title="Itálico">
+                <em>I</em>
+              </button>
 
-<textarea id="section-body" rows="14"
-  style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; font:inherit; resize:vertical;"
-  placeholder="Escreva o conteúdo da seção..."></textarea>
+              <button type="button" class="format-button"
+                data-format="heading" title="Subtítulo">
+                H2
+              </button>
 
-<div class="preview-heading">Pré-visualização</div>
+              <button type="button" class="format-button"
+                data-format="subheading" title="Título menor">
+                H3
+              </button>
 
-<div id="section-preview" class="section-preview">
-  Seu conteúdo aparecerá aqui.
-</div>
+              <button type="button" class="format-button"
+                data-format="list" title="Lista">
+                ☷ Lista
+              </button>
+            </div>
 
+            <textarea id="section-body" rows="14"
+              style="resize:vertical;"
+              placeholder="Escreva o conteúdo da seção..."></textarea>
 
+            <div class="preview-heading">Pré-visualização</div>
 
+            <div id="section-preview" class="section-preview">
+              Seu conteúdo aparecerá aqui.
+            </div>
 
+            <label for="section-status">Status</label>
+            <select id="section-status">
+              <option value="draft">Rascunho</option>
+              <option value="published">Publicado</option>
+            </select>
 
-    
-    <label for="section-status">Status</label>
-    <select id="section-status"
-      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; background:white; font:inherit;">
-      <option value="draft">Rascunho</option>
-      <option value="published">Publicado</option>
-    </select>
+            <button type="submit" id="save-section-button">
+              Salvar conteúdo
+            </button>
 
-    <button type="submit" id="save-section-button">
-      Salvar conteúdo
-    </button>
+          </form>
 
-  </form>
-
-  <div id="section-message" role="status" aria-live="polite"></div>
-</div>
+          <div id="section-message" role="status" aria-live="polite"></div>
+        </div>
 
         <div id="works-message" role="status" aria-live="polite"></div>
 
@@ -665,7 +682,6 @@
       </a>
 
     </section>
-
   </main>
 
   <footer>
@@ -679,17 +695,31 @@
   <script src="../supabase.js"></script>
 
   <script>
+    // ELEMENTOS DO LOGIN
     const loginForm = document.getElementById('login-form');
     const loginButton = document.getElementById('login-button');
     const message = document.getElementById('message');
     const loginCard = document.getElementById('login-card');
     const adminPanel = document.getElementById('admin-panel');
 
+    // ELEMENTOS DA BIBLIOTECA
     const worksList = document.getElementById('works-list');
     const worksCount = document.getElementById('works-count');
     const worksMessage = document.getElementById('works-message');
     const refreshButton = document.getElementById('refresh-button');
 
+    // ELEMENTOS DO EDITOR DE SEÇÕES
+    const sectionWork = document.getElementById('section-work');
+    const sectionType = document.getElementById('section-type');
+    const sectionTitle = document.getElementById('section-title');
+    const sectionBody = document.getElementById('section-body');
+    const sectionStatus = document.getElementById('section-status');
+    const sectionMessage = document.getElementById('section-message');
+    const sectionForm = document.getElementById('section-form');
+    const sectionPreview = document.getElementById('section-preview');
+    const formatButtons = document.querySelectorAll('.format-button');
+
+    // MENSAGENS
     function showMessage(text, type = 'error') {
       message.textContent = text;
       message.className = type;
@@ -700,6 +730,176 @@
       worksMessage.className = type;
     }
 
+    // PROTEÇÃO CONTRA INSERÇÃO DE HTML INDESEJADO
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      })[character]);
+    }
+
+    // PRÉ-VISUALIZAÇÃO DO TEXTO FORMATADO
+    function renderPreview(text) {
+      const lines = text.split('\n');
+      let html = '';
+      let paragraph = [];
+      let inList = false;
+
+      function formatInline(value) {
+        let safe = escapeHTML(value);
+
+        safe = safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        safe = safe.replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+        return safe;
+      }
+
+      function closeParagraph() {
+        if (paragraph.length) {
+          html += `<p>${paragraph.map(formatInline).join('<br>')}</p>`;
+          paragraph = [];
+        }
+      }
+
+      function closeList() {
+        if (inList) {
+          html += '</ul>';
+          inList = false;
+        }
+      }
+
+      lines.forEach(line => {
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+          closeParagraph();
+          closeList();
+          return;
+        }
+
+        if (trimmed.startsWith('### ')) {
+          closeParagraph();
+          closeList();
+          html += `<h3>${formatInline(trimmed.slice(4))}</h3>`;
+          return;
+        }
+
+        if (trimmed.startsWith('## ')) {
+          closeParagraph();
+          closeList();
+          html += `<h2>${formatInline(trimmed.slice(3))}</h2>`;
+          return;
+        }
+
+        if (trimmed.startsWith('- ')) {
+          closeParagraph();
+
+          if (!inList) {
+            html += '<ul>';
+            inList = true;
+          }
+
+          html += `<li>${formatInline(trimmed.slice(2))}</li>`;
+          return;
+        }
+
+        closeList();
+        paragraph.push(trimmed);
+      });
+
+      closeParagraph();
+      closeList();
+
+      sectionPreview.innerHTML = html ||
+        '<span style="color:var(--muted)">Seu conteúdo aparecerá aqui.</span>';
+    }
+
+    function sectionPreviewUpdate() {
+      renderPreview(sectionBody.value);
+    }
+
+    // BOTÕES DE FORMATAÇÃO
+    function applyFormat(format) {
+      const start = sectionBody.selectionStart;
+      const end = sectionBody.selectionEnd;
+      const selected = sectionBody.value.substring(start, end);
+
+      if (!selected) {
+        sectionMessage.textContent =
+          'Selecione um trecho do texto antes de aplicar a formatação.';
+        sectionMessage.className = 'error';
+        sectionBody.focus();
+        return;
+      }
+
+      let before = '';
+      let after = '';
+      let replacement = selected;
+
+      if (format === 'bold') {
+        before = '**';
+        after = '**';
+      }
+
+      if (format === 'italic') {
+        before = '*';
+        after = '*';
+      }
+
+      if (format === 'heading') {
+        replacement = selected
+          .split('\n')
+          .map(line => '## ' + line)
+          .join('\n');
+      }
+
+      if (format === 'subheading') {
+        replacement = selected
+          .split('\n')
+          .map(line => '### ' + line)
+          .join('\n');
+      }
+
+      if (format === 'list') {
+        replacement = selected
+          .split('\n')
+          .map(line => line.trim() ? '- ' + line : line)
+          .join('\n');
+      }
+
+      if (before || after) {
+        replacement = before + selected + after;
+      }
+
+      sectionBody.setRangeText(replacement, start, end, 'select');
+
+      sectionBody.focus();
+      sectionPreviewUpdate();
+      sectionMessage.textContent = '';
+      sectionMessage.className = '';
+    }
+
+    formatButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        applyFormat(button.dataset.format);
+      });
+    });
+
+    sectionBody.addEventListener('input', sectionPreviewUpdate);
+
+    // DEFINIÇÃO DAS SEÇÕES
+    const sectionDefinitions = {
+      sobre: { title: 'Sobre a obra', order: 1 },
+      contexto: { title: 'Contexto histórico', order: 2 },
+      autora: { title: 'Sobre a autora', order: 3 },
+      analise: { title: 'Análise literária', order: 4 },
+      temas: { title: 'Temas centrais', order: 5 }
+    };
+
+    // CARREGAR OBRAS
     async function loadWorks() {
       worksList.innerHTML = `
         <div class="list-message">Carregando biblioteca...</div>
@@ -735,9 +935,13 @@
         worksCount.textContent = '0 obras';
         return;
       }
-preencherSeletorObras(works);
+
+      preencherSeletorObras(works);
+
       worksCount.textContent =
-        works.length + (works.length === 1 ? ' obra cadastrada' : ' obras cadastradas');
+        works.length + (works.length === 1
+          ? ' obra cadastrada'
+          : ' obras cadastradas');
 
       worksList.innerHTML = works.map(work => {
         const status = String(work.status || 'draft').toLowerCase();
@@ -759,337 +963,277 @@ preencherSeletorObras(works);
                 ${published ? 'Publicado' : 'Rascunho'}
               </span>
             </div>
-            
+
             <div>
-  <div class="work-year">
-    Ordem: ${work.display_order ?? '—'}
-  </div>
+              <div class="work-year">
+                Ordem: ${work.display_order ?? '—'}
+              </div>
 
-  <button
-    type="button"
-    class="edit-work-button"
-    data-edit-id="${escapeHTML(work.id)}"
-    style="margin-top:8px; padding:8px 12px;"
-  >
-    Editar
-  </button>
-</div>
-
-
-
-
-            
+              <button
+                type="button"
+                class="edit-work-button"
+                data-edit-id="${escapeHTML(work.id)}"
+                style="margin-top:8px; padding:8px 12px;"
+              >
+                Editar
+              </button>
+            </div>
           </article>
         `;
       }).join('');
     }
 
-    function escapeHTML(value) {
-      return String(value ?? '').replace(/[&<>"']/g, character => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#039;'
-      })[character]);
+    // SELETOR DE OBRAS DO EDITOR
+    function preencherSeletorObras(works) {
+      const selecaoAtual = sectionWork.value;
+
+      sectionWork.innerHTML = works.map(work => `
+        <option value="${escapeHTML(work.id)}">
+          ${escapeHTML(work.title)}
+        </option>
+      `).join('');
+
+      if (works.some(work => String(work.id) === selecaoAtual)) {
+        sectionWork.value = selecaoAtual;
+      }
+
+      document.getElementById('section-card').style.display = 'block';
+
+      carregarSecao();
     }
 
-    
-let currentEditingId = null;
-
-async function openEditForm(id) {
-  const editCard = document.getElementById('edit-card');
-  const editMessage = document.getElementById('edit-message');
-
-  editMessage.textContent = 'Carregando informações...';
-  editMessage.className = '';
-  editCard.style.display = 'block';
-
-  const { data: work, error } = await window.supabaseClient
-    .from('works')
-    .select('id, title, author, publication_year, short_description, cover_url, status')
-    .eq('id', id)
-    .maybeSingle();
-
-  if (error || !work) {
-    editMessage.textContent = error
-      ? 'Erro ao carregar obra: ' + error.message
-      : 'Obra não encontrada.';
-    editMessage.className = 'error';
-    return;
-  }
-
-  currentEditingId = work.id;
-
-  document.getElementById('edit-title').value = work.title || '';
-  document.getElementById('edit-author').value = work.author || '';
-  document.getElementById('edit-year').value = work.publication_year || '';
-  document.getElementById('edit-description').value =
-    work.short_description || '';
-  document.getElementById('edit-cover').value = work.cover_url || '';
-  document.getElementById('edit-status').value = work.status || 'draft';
-
-  editMessage.textContent = '';
-  editCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-worksList.addEventListener('click', (event) => {
-  const button = event.target.closest('.edit-work-button');
-
-  if (button) {
-    openEditForm(button.dataset.editId);
-  }
-});
-
-document.getElementById('edit-form').addEventListener('submit', async (event) => {
-  event.preventDefault();
-
-  if (!currentEditingId) return;
-
-  const saveButton = document.getElementById('save-edit-button');
-  const editMessage = document.getElementById('edit-message');
-
-  saveButton.disabled = true;
-  saveButton.textContent = 'Salvando...';
-  editMessage.textContent = '';
-
-  const updatedWork = {
-    title: document.getElementById('edit-title').value.trim(),
-    author: document.getElementById('edit-author').value.trim(),
-    publication_year: Number(document.getElementById('edit-year').value),
-    short_description:
-      document.getElementById('edit-description').value.trim() || null,
-    cover_url:
-      document.getElementById('edit-cover').value.trim() || null,
-    status: document.getElementById('edit-status').value,
-    updated_at: new Date().toISOString()
-  };
-
-  const { data, error } = await window.supabaseClient
-    .from('works')
-    .update(updatedWork)
-    .eq('id', currentEditingId)
-    .select('id')
-    .maybeSingle();
-
-  saveButton.disabled = false;
-  saveButton.textContent = 'Salvar alterações';
-
-  if (error || !data) {
-    editMessage.textContent = error
-      ? 'Não foi possível salvar: ' + error.message
-      : 'Nenhuma alteração foi autorizada. Verifique a política RLS.';
-    editMessage.className = 'error';
-    return;
-  }
-
-  editMessage.textContent = 'Obra atualizada com sucesso!';
-  editMessage.className = 'success';
-
-  currentEditingId = null;
-
-  await loadWorks();
-
-  setTimeout(() => {
-    document.getElementById('edit-card').style.display = 'none';
-  }, 1200);
-});
-
-document.getElementById('cancel-edit-button').addEventListener('click', () => {
-  currentEditingId = null;
-  document.getElementById('edit-card').style.display = 'none';
-});
-
-    
-const sectionWork = document.getElementById('section-work');
-const sectionType = document.getElementById('section-type');
-const sectionTitle = document.getElementById('section-title');
-const sectionBody = document.getElementById('section-body');
-const sectionStatus = document.getElementById('section-status');
-const sectionMessage = document.getElementById('section-message');
-const sectionForm = document.getElementById('section-form');
-
-<label for="section-body">Conteúdo</label>
-
-<div class="editor-toolbar">
-  <button type="button" class="format-button" data-format="bold" title="Negrito">
-    <strong>B</strong>
-  </button>
-
-  <button type="button" class="format-button" data-format="italic" title="Itálico">
-    <em>I</em>
-  </button>
-
-  <button type="button" class="format-button" data-format="heading" title="Subtítulo">
-    H2
-  </button>
-
-  <button type="button" class="format-button" data-format="subheading" title="Título menor">
-    H3
-  </button>
-
-  <button type="button" class="format-button" data-format="list" title="Lista">
-    ☷ Lista
-  </button>
-</div>
-
-<textarea id="section-body" rows="14"
-  style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; font:inherit; resize:vertical;"
-  placeholder="Escreva o conteúdo da seção..."></textarea>
-
-<div class="preview-heading">Pré-visualização</div>
-
-<div id="section-preview" class="section-preview">
-  Seu conteúdo aparecerá aqui.
-</div>
-
-const sectionDefinitions = {
-  sobre: { title: 'Sobre a obra', order: 1 },
-  contexto: { title: 'Contexto histórico', order: 2 },
-  autora: { title: 'Sobre a autora', order: 3 },
-  analise: { title: 'Análise literária', order: 4 },
-  temas: { title: 'Temas centrais', order: 5 }
-};
-
-function preencherSeletorObras(works) {
-  const selecaoAtual = sectionWork.value;
-
-  sectionWork.innerHTML = works.map(work => `
-    <option value="${escapeHTML(work.id)}">
-      ${escapeHTML(work.title)}
-    </option>
-  `).join('');
-
-  if (works.some(work => String(work.id) === selecaoAtual)) {
-    sectionWork.value = selecaoAtual;
-  }
-
-  document.getElementById('section-card').style.display = 'block';
-
-  carregarSecao();
-}
-
-async function carregarSecao() {
-  const workId = sectionWork.value;
-  const type = sectionType.value;
-
-  if (!workId || !type) return;
-
-  sectionMessage.textContent = 'Carregando seção...';
-  sectionMessage.className = '';
-
-  const { data, error } = await window.supabaseClient
-    .from('work_sections')
-    .select('id, title, body, status')
-    .eq('work_id', workId)
-    .eq('section_type', type)
-    .maybeSingle();
-
-  if (error) {
-    sectionMessage.textContent =
-      'Erro ao carregar seção: ' + error.message;
-    sectionMessage.className = 'error';
-    return;
-  }
-
-  const definition = sectionDefinitions[type];
-
-  sectionTitle.value = data
-    ? data.title
-    : definition.title;
-
-  sectionBody.value = data ? data.body || '' : '';
-  sectionStatus.value = data ? data.status || 'draft' : 'draft';
-
-  sectionMessage.textContent = data
-    ? 'Seção carregada. Você pode editar o conteúdo.'
-    : 'Esta seção ainda não foi cadastrada. Você pode criar seu conteúdo.';
-
-  sectionMessage.className = '';
-}
-
-sectionWork.addEventListener('change', carregarSecao);
-sectionType.addEventListener('change', carregarSecao);
-
-sectionForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-
-  const button = document.getElementById('save-section-button');
-
-  const workId = sectionWork.value;
-  const type = sectionType.value;
-
-  if (!workId) {
-    sectionMessage.textContent = 'Selecione uma obra.';
-    sectionMessage.className = 'error';
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = 'Salvando...';
-
-  const { data: existing, error: searchError } = await window.supabaseClient
-    .from('work_sections')
-    .select('id')
-    .eq('work_id', workId)
-    .eq('section_type', type)
-    .maybeSingle();
-
-  if (searchError) {
-    sectionMessage.textContent =
-      'Erro ao verificar seção: ' + searchError.message;
-    sectionMessage.className = 'error';
-    button.disabled = false;
-    button.textContent = 'Salvar conteúdo';
-    return;
-  }
-
-  const definition = sectionDefinitions[type];
-
-  const content = {
-    title: sectionTitle.value.trim(),
-    body: sectionBody.value,
-    status: sectionStatus.value,
-    display_order: definition.order,
-    updated_at: new Date().toISOString()
-  };
-
-  let result;
-
-  if (existing) {
-    result = await window.supabaseClient
-      .from('work_sections')
-      .update(content)
-      .eq('id', existing.id)
-      .select('id')
-      .maybeSingle();
-  } else {
-    result = await window.supabaseClient
-      .from('work_sections')
-      .insert({
-        ...content,
-        work_id: workId,
-        section_type: type
-      })
-      .select('id')
-      .maybeSingle();
-  }
-
-  button.disabled = false;
-  button.textContent = 'Salvar conteúdo';
-
-  if (result.error || !result.data) {
-    sectionMessage.textContent = result.error
-      ? 'Não foi possível salvar: ' + result.error.message
-      : 'Não foi possível confirmar o salvamento. Verifique as permissões.';
-    sectionMessage.className = 'error';
-    return;
-  }
-
-  sectionMessage.textContent = 'Conteúdo salvo com sucesso!';
-  sectionMessage.className = 'success';
-});
-
+    // EDITAR OBRA
+    let currentEditingId = null;
+
+    async function openEditForm(id) {
+      const editCard = document.getElementById('edit-card');
+      const editMessage = document.getElementById('edit-message');
+
+      editMessage.textContent = 'Carregando informações...';
+      editMessage.className = '';
+      editCard.style.display = 'block';
+
+      const { data: work, error } = await window.supabaseClient
+        .from('works')
+        .select('id, title, author, publication_year, short_description, cover_url, status')
+        .eq('id', id)
+        .maybeSingle();
+
+      if (error || !work) {
+        editMessage.textContent = error
+          ? 'Erro ao carregar obra: ' + error.message
+          : 'Obra não encontrada.';
+        editMessage.className = 'error';
+        return;
+      }
+
+      currentEditingId = work.id;
+
+      document.getElementById('edit-title').value = work.title || '';
+      document.getElementById('edit-author').value = work.author || '';
+      document.getElementById('edit-year').value = work.publication_year || '';
+      document.getElementById('edit-description').value =
+        work.short_description || '';
+      document.getElementById('edit-cover').value = work.cover_url || '';
+      document.getElementById('edit-status').value = work.status || 'draft';
+
+      editMessage.textContent = '';
+      editCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    worksList.addEventListener('click', event => {
+      const button = event.target.closest('.edit-work-button');
+
+      if (button) {
+        openEditForm(button.dataset.editId);
+      }
+    });
+
+    document.getElementById('edit-form').addEventListener('submit', async event => {
+      event.preventDefault();
+
+      if (!currentEditingId) return;
+
+      const saveButton = document.getElementById('save-edit-button');
+      const editMessage = document.getElementById('edit-message');
+
+      saveButton.disabled = true;
+      saveButton.textContent = 'Salvando...';
+      editMessage.textContent = '';
+
+      const updatedWork = {
+        title: document.getElementById('edit-title').value.trim(),
+        author: document.getElementById('edit-author').value.trim(),
+        publication_year: Number(document.getElementById('edit-year').value),
+        short_description:
+          document.getElementById('edit-description').value.trim() || null,
+        cover_url:
+          document.getElementById('edit-cover').value.trim() || null,
+        status: document.getElementById('edit-status').value,
+        updated_at: new Date().toISOString()
+      };
+
+      const { data, error } = await window.supabaseClient
+        .from('works')
+        .update(updatedWork)
+        .eq('id', currentEditingId)
+        .select('id')
+        .maybeSingle();
+
+      saveButton.disabled = false;
+      saveButton.textContent = 'Salvar alterações';
+
+      if (error || !data) {
+        editMessage.textContent = error
+          ? 'Não foi possível salvar: ' + error.message
+          : 'Nenhuma alteração foi autorizada. Verifique a política RLS.';
+        editMessage.className = 'error';
+        return;
+      }
+
+      editMessage.textContent = 'Obra atualizada com sucesso!';
+      editMessage.className = 'success';
+
+      currentEditingId = null;
+
+      await loadWorks();
+
+      setTimeout(() => {
+        document.getElementById('edit-card').style.display = 'none';
+      }, 1200);
+    });
+
+    document.getElementById('cancel-edit-button').addEventListener('click', () => {
+      currentEditingId = null;
+      document.getElementById('edit-card').style.display = 'none';
+    });
+
+    // CARREGAR UMA SEÇÃO
+    async function carregarSecao() {
+      const workId = sectionWork.value;
+      const type = sectionType.value;
+
+      if (!workId || !type) return;
+
+      sectionMessage.textContent = 'Carregando seção...';
+      sectionMessage.className = '';
+
+      const { data, error } = await window.supabaseClient
+        .from('work_sections')
+        .select('id, title, body, status')
+        .eq('work_id', workId)
+        .eq('section_type', type)
+        .maybeSingle();
+
+      if (error) {
+        sectionMessage.textContent =
+          'Erro ao carregar seção: ' + error.message;
+        sectionMessage.className = 'error';
+        return;
+      }
+
+      const definition = sectionDefinitions[type];
+
+      sectionTitle.value = data
+        ? data.title
+        : definition.title;
+
+      sectionBody.value = data ? data.body || '' : '';
+      sectionStatus.value = data ? data.status || 'draft' : 'draft';
+
+      sectionPreviewUpdate();
+
+      sectionMessage.textContent = data
+        ? 'Seção carregada. Você pode editar o conteúdo.'
+        : 'Esta seção ainda não foi cadastrada. Você pode criar seu conteúdo.';
+
+      sectionMessage.className = '';
+    }
+
+    sectionWork.addEventListener('change', carregarSecao);
+    sectionType.addEventListener('change', carregarSecao);
+
+    // SALVAR UMA SEÇÃO
+    sectionForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const button = document.getElementById('save-section-button');
+
+      const workId = sectionWork.value;
+      const type = sectionType.value;
+
+      if (!workId) {
+        sectionMessage.textContent = 'Selecione uma obra.';
+        sectionMessage.className = 'error';
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = 'Salvando...';
+
+      const { data: existing, error: searchError } = await window.supabaseClient
+        .from('work_sections')
+        .select('id')
+        .eq('work_id', workId)
+        .eq('section_type', type)
+        .maybeSingle();
+
+      if (searchError) {
+        sectionMessage.textContent =
+          'Erro ao verificar seção: ' + searchError.message;
+        sectionMessage.className = 'error';
+        button.disabled = false;
+        button.textContent = 'Salvar conteúdo';
+        return;
+      }
+
+      const definition = sectionDefinitions[type];
+
+      const content = {
+        title: sectionTitle.value.trim(),
+        body: sectionBody.value,
+        status: sectionStatus.value,
+        display_order: definition.order,
+        updated_at: new Date().toISOString()
+      };
+
+      let result;
+
+      if (existing) {
+        result = await window.supabaseClient
+          .from('work_sections')
+          .update(content)
+          .eq('id', existing.id)
+          .select('id')
+          .maybeSingle();
+      } else {
+        result = await window.supabaseClient
+          .from('work_sections')
+          .insert({
+            ...content,
+            work_id: workId,
+            section_type: type
+          })
+          .select('id')
+          .maybeSingle();
+      }
+
+      button.disabled = false;
+      button.textContent = 'Salvar conteúdo';
+
+      if (result.error || !result.data) {
+        sectionMessage.textContent = result.error
+          ? 'Não foi possível salvar: ' + result.error.message
+          : 'Não foi possível confirmar o salvamento. Verifique as permissões.';
+        sectionMessage.className = 'error';
+        return;
+      }
+
+      sectionMessage.textContent = 'Conteúdo salvo com sucesso!';
+      sectionMessage.className = 'success';
+    });
+
+    // VERIFICAR SE O USUÁRIO É ADMINISTRADOR
     async function verifyAdmin(user) {
       const { data: profile, error } = await window.supabaseClient
         .from('editor_profiles')
@@ -1123,7 +1267,8 @@ sectionForm.addEventListener('submit', async (event) => {
       return true;
     }
 
-    loginForm.addEventListener('submit', async (event) => {
+    // ENTRAR NO PAINEL
+    loginForm.addEventListener('submit', async event => {
       event.preventDefault();
 
       loginButton.disabled = true;
@@ -1151,12 +1296,14 @@ sectionForm.addEventListener('submit', async (event) => {
       }
     });
 
+    // SAIR DA CONTA
     document.getElementById('logout-button')
       .addEventListener('click', async () => {
         await window.supabaseClient.auth.signOut();
         window.location.reload();
       });
 
+    // ATUALIZAR A LISTA DE OBRAS
     refreshButton.addEventListener('click', async () => {
       refreshButton.disabled = true;
       refreshButton.textContent = 'Atualizando...';
@@ -1167,6 +1314,7 @@ sectionForm.addEventListener('submit', async (event) => {
       refreshButton.textContent = 'Atualizar lista';
     });
 
+    // VERIFICAR SESSÃO JÁ EXISTENTE
     async function checkExistingSession() {
       const { data, error } =
         await window.supabaseClient.auth.getSession();
@@ -1176,6 +1324,7 @@ sectionForm.addEventListener('submit', async (event) => {
       }
     }
 
+    // INICIAR CONEXÃO
     if (!window.supabaseClient) {
       showMessage('Erro ao iniciar a conexão com o Supabase.');
     } else {
