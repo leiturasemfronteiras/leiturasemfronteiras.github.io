@@ -166,6 +166,45 @@
     .success {
       color: var(--green);
     }
+    
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .format-button {
+      min-width: 38px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .format-button:hover {
+      background: #f5e9df;
+      color: var(--orange-dark);
+    }
+
+    .preview-heading {
+      margin-top: 22px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section-preview {
+      min-height: 100px;
+      margin-top: 10px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: white;
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.8;
+      overflow-wrap: anywhere;
+    }
 
     .back-link {
       display: block;
@@ -551,11 +590,47 @@
     <label for="section-title">Título da seção</label>
     <input id="section-title" type="text" required>
 
-    <label for="section-body">Conteúdo</label>
-    <textarea id="section-body" rows="12"
-      style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; font:inherit; resize:vertical;"
-      placeholder="Escreva o conteúdo da seção..."></textarea>
+  
 
+<label for="section-body">Conteúdo</label>
+
+<div class="editor-toolbar">
+  <button type="button" class="format-button" data-format="bold" title="Negrito">
+    <strong>B</strong>
+  </button>
+
+  <button type="button" class="format-button" data-format="italic" title="Itálico">
+    <em>I</em>
+  </button>
+
+  <button type="button" class="format-button" data-format="heading" title="Subtítulo">
+    H2
+  </button>
+
+  <button type="button" class="format-button" data-format="subheading" title="Título menor">
+    H3
+  </button>
+
+  <button type="button" class="format-button" data-format="list" title="Lista">
+    ☷ Lista
+  </button>
+</div>
+
+<textarea id="section-body" rows="14"
+  style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; font:inherit; resize:vertical;"
+  placeholder="Escreva o conteúdo da seção..."></textarea>
+
+<div class="preview-heading">Pré-visualização</div>
+
+<div id="section-preview" class="section-preview">
+  Seu conteúdo aparecerá aqui.
+</div>
+
+
+
+
+
+    
     <label for="section-status">Status</label>
     <select id="section-status"
       style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; background:white; font:inherit;">
@@ -833,6 +908,40 @@ const sectionBody = document.getElementById('section-body');
 const sectionStatus = document.getElementById('section-status');
 const sectionMessage = document.getElementById('section-message');
 const sectionForm = document.getElementById('section-form');
+
+<label for="section-body">Conteúdo</label>
+
+<div class="editor-toolbar">
+  <button type="button" class="format-button" data-format="bold" title="Negrito">
+    <strong>B</strong>
+  </button>
+
+  <button type="button" class="format-button" data-format="italic" title="Itálico">
+    <em>I</em>
+  </button>
+
+  <button type="button" class="format-button" data-format="heading" title="Subtítulo">
+    H2
+  </button>
+
+  <button type="button" class="format-button" data-format="subheading" title="Título menor">
+    H3
+  </button>
+
+  <button type="button" class="format-button" data-format="list" title="Lista">
+    ☷ Lista
+  </button>
+</div>
+
+<textarea id="section-body" rows="14"
+  style="width:100%; padding:13px; border:1px solid var(--border); border-radius:4px; font:inherit; resize:vertical;"
+  placeholder="Escreva o conteúdo da seção..."></textarea>
+
+<div class="preview-heading">Pré-visualização</div>
+
+<div id="section-preview" class="section-preview">
+  Seu conteúdo aparecerá aqui.
+</div>
 
 const sectionDefinitions = {
   sobre: { title: 'Sobre a obra', order: 1 },
