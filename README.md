@@ -46,3 +46,4 @@ Canção para ninar menino grande — Conceição Evaristo (2018)
 A visão das plantas — Djaimilia Pereira de Almeida (2019)
 
 Fonte da lista: https://www.fuvest.br/fuvest-renova-sua-lista-de-leituras-obrigatorias-para-o-vestibular-2026-2029/
+98
