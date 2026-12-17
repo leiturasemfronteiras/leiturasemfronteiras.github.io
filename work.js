@@ -1,6 +1,7 @@
 
 console.log("Página individual: JavaScript carregado!");
 
+// Identifica o século da obra
 function obterSeculo(ano) {
   if (!ano) return "";
   if (ano < 1901) return "SÉCULO XIX";
@@ -8,6 +9,118 @@ function obterSeculo(ano) {
   return "SÉCULO XXI";
 }
 
+// Formata negrito e itálico sem interpretar HTML
+function formatarTexto(elemento, texto) {
+  const padrao = /(\*\*[^*]+\*\*|\*[^*]+\*)/g;
+  const partes = texto.split(padrao);
+
+  partes.forEach((parte) => {
+    if (!parte) return;
+
+    if (parte.startsWith("**") && parte.endsWith("**")) {
+      const strong = document.createElement("strong");
+      strong.textContent = parte.slice(2, -2);
+      elemento.appendChild(strong);
+    } else if (parte.startsWith("*") && parte.endsWith("*")) {
+      const em = document.createElement("em");
+      em.textContent = parte.slice(1, -1);
+      elemento.appendChild(em);
+    } else {
+      elemento.appendChild(document.createTextNode(parte));
+    }
+  });
+}
+
+// Transforma o Markdown em elementos HTML seguros
+function interpretarMarkdown(texto) {
+  const fragmento = document.createDocumentFragment();
+  const linhas = String(texto || "").replace(/\r\n/g, "\n").split("\n");
+
+  let paragrafos = [];
+  let lista = null;
+
+  function fecharParagrafo() {
+    if (!paragrafos.length) return;
+
+    const p = document.createElement("p");
+
+    paragrafos.forEach((linha, indice) => {
+      if (indice > 0) {
+        p.appendChild(document.createElement("br"));
+      }
+
+      formatarTexto(p, linha);
+    });
+
+    fragmento.appendChild(p);
+    paragrafos = [];
+  }
+
+  function fecharLista() {
+    if (lista) {
+      fragmento.appendChild(lista);
+      lista = null;
+    }
+  }
+
+  linhas.forEach((linha) => {
+    const textoLinha = linha.trim();
+
+    // Linha vazia: encerra parágrafo ou lista
+    if (!textoLinha) {
+      fecharParagrafo();
+      fecharLista();
+      return;
+    }
+
+    // Título H3
+    if (textoLinha.startsWith("### ")) {
+      fecharParagrafo();
+      fecharLista();
+
+      const h3 = document.createElement("h3");
+      formatarTexto(h3, textoLinha.slice(4));
+      fragmento.appendChild(h3);
+      return;
+    }
+
+    // Título H2
+    if (textoLinha.startsWith("## ")) {
+      fecharParagrafo();
+      fecharLista();
+
+      const h2 = document.createElement("h2");
+      formatarTexto(h2, textoLinha.slice(3));
+      fragmento.appendChild(h2);
+      return;
+    }
+
+    // Item de lista
+    if (textoLinha.startsWith("- ")) {
+      fecharParagrafo();
+
+      if (!lista) {
+        lista = document.createElement("ul");
+      }
+
+      const item = document.createElement("li");
+      formatarTexto(item, textoLinha.slice(2));
+      lista.appendChild(item);
+      return;
+    }
+
+    // Texto comum
+    fecharLista();
+    paragrafos.push(textoLinha);
+  });
+
+  fecharParagrafo();
+  fecharLista();
+
+  return fragmento;
+}
+
+// Carrega os dados da obra e suas seções
 async function carregarObra() {
   const supabase = window.supabaseClient;
 
@@ -59,8 +172,7 @@ async function carregarObra() {
   const seculo = obterSeculo(ano);
 
   if (identificacao) {
-    identificacao.textContent =
-      `BIBLIOTECA · ${seculo} · ${ano}`;
+    identificacao.textContent = `BIBLIOTECA · ${seculo} · ${ano}`;
   }
 
   if (descricaoMeta) {
@@ -70,11 +182,12 @@ async function carregarObra() {
     );
   }
 
-  // Atualiza a ilustração da capa
+  // Atualiza a identificação da capa
   const tituloCapa = document.querySelector(".work-book strong");
   const dadosCapa = document.querySelector(".work-book small");
 
   if (tituloCapa) tituloCapa.textContent = obra.title;
+
   if (dadosCapa) {
     dadosCapa.textContent = `${obra.author} · ${ano}`;
   }
@@ -104,21 +217,35 @@ async function carregarObra() {
       tituloSecao.textContent = secao.title;
     }
 
+    // Remove o conteúdo dinâmico de carregamentos anteriores
+    const conteudoAnterior = elemento.querySelector(
+      ":scope > .section-dynamic-content"
+    );
+
+    if (conteudoAnterior) {
+      conteudoAnterior.remove();
+    }
+
+    // Remove parágrafos antigos inseridos pela versão anterior
     elemento.querySelectorAll(":scope > p:not(.content-kicker)")
       .forEach((paragrafo) => paragrafo.remove());
 
-    const paragrafos = secao.body
-      .split(/\n\s*\n/)
-      .filter((texto) => texto.trim() !== "");
+    // Cria o espaço destinado ao conteúdo formatado
+    const conteudo = document.createElement("div");
+    conteudo.className = "section-dynamic-content";
 
-    paragrafos.forEach((texto) => {
-      const paragrafo = document.createElement("p");
-      paragrafo.textContent = texto;
-      elemento.appendChild(paragrafo);
-    });
+    conteudo.appendChild(interpretarMarkdown(secao.body));
+
+    // Posiciona o conteúdo logo depois do título da seção
+    if (tituloSecao) {
+      tituloSecao.insertAdjacentElement("afterend", conteudo);
+    } else {
+      elemento.appendChild(conteudo);
+    }
   });
 
   console.log("Obra carregada:", obra.title);
 }
 
+// Inicia o carregamento quando a página estiver pronta
 document.addEventListener("DOMContentLoaded", carregarObra);
